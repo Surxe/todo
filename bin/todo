@@ -336,8 +336,9 @@ cmd_list() {
 
     # Instant and read-only: never classifies, never touches the model. Folds the
     # three streams; un-classified captures show with placeholders (type "raw",
-    # repo/tags "-"). Run `todo classify` to enrich them.
-    { printf 'ID\tREPO\tTYPE\tTAGS\tTITLE\n'
+    # tags "-"). Run `todo classify` to enrich them. Repo is not a column; filter
+    # with --repo or see it in `todo show`.
+    { printf 'ID\tTYPE\tTAGS\tTITLE\n'
       fold | jq -r --arg repo "$repo" --arg type "$type" --arg scope "$scope" '
         .[]
         | (if .classified then .type else "raw" end) as $typ
@@ -350,7 +351,7 @@ cmd_list() {
           )
         | select( ($repo == "") or ($repo_s == $repo) )
         | select( ($type == "") or ($typ == $type) )
-        | [ .id, $repo_s, $typ, $tags, .title ] | @tsv'
+        | [ .id, $typ, $tags, .title ] | @tsv'
     } | column -t -s $'\t'
 }
 

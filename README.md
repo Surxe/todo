@@ -42,9 +42,9 @@ pulls then pushes its **cross-box hub** (`$TODO_HUB_REMOTE`, the private
 data; only this code repo is published there (owner-pushed).
 
 `todo list` is instant and read-only: it never calls the model. It shows
-unclassified captures too, with the fields classification would fill in (repo,
-type, tags) rendered as `-` and `type` shown as `raw`. Run `todo classify` to
-enrich them.
+unclassified captures too, with `tags` rendered as `-` and `type` shown as `raw`.
+Run `todo classify` to enrich them. The repo isn't a column: filter with `--repo`,
+or see it in `todo show <id>`.
 
 ## Code vs data (two repos)
 
